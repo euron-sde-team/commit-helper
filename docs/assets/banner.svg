@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e14"/>
+      <stop offset="1" stop-color="#161b2e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)" rx="16"/>
+  <!-- diff lines motif -->
+  <g font-family="SF Mono, Menlo, monospace" font-size="15">
+    <rect x="80" y="52" width="420" height="26" rx="5" fill="#262c3d"/>
+    <text x="92" y="70" fill="#9aa3b8">- const x = old();</text>
+    <rect x="80" y="86" width="420" height="26" rx="5" fill="#12351f"/>
+    <text x="92" y="104" fill="#34d399">+ const x = better();</text>
+    <rect x="80" y="120" width="420" height="26" rx="5" fill="#12351f"/>
+    <text x="92" y="138" fill="#34d399">+ commit("feat: sharper messages")</text>
+  </g>
+  <!-- title -->
+  <text x="80" y="210" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="800" fill="#e6e9f2">Commit Message Helper</text>
+  <text x="80" y="250" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="22" fill="#9aa3b8">Suggests a clear git commit message from the changes you've staged</text>
+  <!-- badge -->
+  <rect x="900" y="60" width="220" height="180" rx="12" fill="url(#accent)" opacity="0.15"/>
+  <text x="1010" y="130" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="40" fill="#818cf8">⌘</text>
+  <text x="1010" y="170" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="16" fill="#e6e9f2">web + CLI</text>
+  <text x="1010" y="196" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="13" fill="#9aa3b8">built with Euron Code</text>
+</svg>
