@@ -18,7 +18,7 @@
  *   git add -p && commit-helper --copy
  *   commit-helper -f changes.diff --json
  *
- * Part of euron-commit-helper — same engine as the web app, bundled here
+ * Part of commit-helper — same engine as the web app, bundled here
  * for zero-copy, zero-build usage.
  */
 import { execFileSync, spawn } from "node:child_process";

@@ -1,8 +1,8 @@
 {
-  "name": "euron-commit-helper",
+  "name": "commit-helper",
   "private": true,
   "version": "1.0.0",
-  "description": "Suggests a clear git commit message from the changes you've staged — web app + CLI",
+  "description": "Suggests a clear git commit message from the changes you've staged \u2014 web app + CLI",
   "type": "module",
   "bin": {
     "commit-helper": "./cli/commit-helper.mjs"

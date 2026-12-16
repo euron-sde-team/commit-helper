@@ -6,7 +6,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 const PORT = 5174;
 const BIN = "/Users/aashishjha/Library/Caches/ms-playwright/chromium-1248/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing";
 const CDP = 9370;
-const OUT = "/Users/aashishjha/Desktop/Euron-code-projects/euron-commit-helper/docs/assets/screenshots/";
+const OUT = "/Users/aashishjha/Desktop/Euron-code-projects/commit-helper/docs/assets/screenshots/";
 await mkdir(OUT, { recursive: true });
 
 // 01 — CLI in a real terminal (rendered as text image via textutil-free approach: use script(1))
@@ -21,7 +21,7 @@ const cliDiff = `diff --git a/src/auth/login.ts b/src/auth/login.ts
 +  return saveSession(data.token);
  }`;
 await writeFile("/tmp/cmh-cli.diff", cliDiff);
-const cliOut = execFileSync("node", ["cli/commit-helper.mjs", "-f", "/tmp/cmh-cli.diff"], { encoding: "utf8", cwd: "/Users/aashishjha/Desktop/Euron-code-projects/euron-commit-helper" });
+const cliOut = execFileSync("node", ["cli/commit-helper.mjs", "-f", "/tmp/cmh-cli.diff"], { encoding: "utf8", cwd: "/Users/aashishjha/Desktop/Euron-code-projects/commit-helper" });
 // render terminal screenshot with a simple HTML page and capture it
 const termHtml = `<!doctype html><meta charset="utf-8"><style>
 body{margin:0;background:#0b0e14;padding:24px;font-family:"SF Mono",Menlo,monospace;font-size:14px;line-height:1.6}
