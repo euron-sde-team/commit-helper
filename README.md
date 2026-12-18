@@ -1,20 +1,57 @@
-# ⌨️ Commit Message Helper
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="commit-helper: suggest a clear git commit message from your staged diff — web app + CLI" width="100%">
+</p>
 
-A **developer tool that suggests a clear git commit message from the changes you've staged** — paste or upload a diff, get ranked Conventional Commits suggestions, copy one, done.
+<p align="center">
+  <h1>⌨️ Commit Message Helper</h1>
+</p>
 
-![banner](docs/assets/banner.svg)
+<p align="center">
+  <img alt="Open source" src="https://img.shields.io/badge/open_source-%E2%9D%A4-0891b2?style=flat">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0e7490?style=flat"></a>
+  <img alt="React" src="https://img.shields.io/badge/React-19-61dafb?style=flat&logo=react&logoColor=white">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-18+-339933?style=flat&logo=nodedotjs&logoColor=white">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-36_passing-34d399?style=flat">
+  <br>
+  <a href="https://github.com/euron-sde-team/commit-helper/stargazers"><img alt="Star this repo" src="https://img.shields.io/github/stars/euron-sde-team/commit-helper?style=social&label=Star%20this%20repo"></a>
+  <a href="https://github.com/euron-sde-team/commit-helper/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/euron-sde-team/commit-helper?style=flat&color=0891b2"></a>
+  <a href="https://github.com/euron-sde-team/commit-helper/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-34d399?style=flat"></a>
+  <a href="https://euron.one/code-agent"><img alt="Built with Euron Code" src="https://img.shields.io/badge/built_with-Euron_Code-6d28d9?style=flat"></a>
+</p>
 
-[![Open Source](https://img.shields.io/badge/open%20source-MIT-green)](LICENSE)
-[![React](https://img.shields.io/badge/React-19-61dafb)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-7-646cff)](https://vite.dev)
-[![Tests](https://img.shields.io/badge/tests-30%20passing-brightgreen)](#tests)
-[![Built with Euron Code](https://img.shields.io/badge/built%20with-Euron%20Code-7c3aed)](https://euron.one/code-agent)
-[![CLI](https://img.shields.io/badge/CLI-included-4f46e5)](#cli)
+<p align="center">
+  <b><a href="#-quickstart">Quickstart</a></b> ·
+  <b><a href="#-what-it-does">What it does</a></b> ·
+  <b><a href="#-cli">CLI</a></b> ·
+  <b><a href="#%EF%B8%8F-screenshots">Screenshots</a></b> ·
+  <b><a href="#-tests">Tests</a></b> ·
+  <b><a href="#-architecture">Architecture</a></b>
+</p>
 
----
+**commit-helper** is a developer tool that suggests a clear git commit message
+from the changes you've staged — paste or upload a diff, get ranked
+Conventional Commits suggestions, copy one, done. It ships as a web app and a
+CLI driven by the same deterministic suggestion engine; everything runs
+offline, so your diffs never leave your machine.
 
-## What it does
+## ⚡ Quickstart
+
+```bash
+git clone https://github.com/euron-sde-team/commit-helper.git
+cd commit-helper
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Typical workflow:
+
+```bash
+git add -p                          # stage what you want
+git diff --staged | pbcopy          # macOS (xclip / clip on Linux/Windows)
+# paste into the app → copy the best suggestion → git commit -m "..."
+```
+
+## ✨ What it does
 
 - ⌨️ **Web app + CLI** — same suggestion engine, use whichever fits your workflow
 - 🧠 **Smart suggestions** — parses your staged diff and ranks Conventional Commits messages (best guess first, with alternatives)
@@ -24,17 +61,7 @@ A **developer tool that suggests a clear git commit message from the changes you
 - 📁 **Paste or upload** — paste `git diff --staged` output or upload a `.diff` / `.patch` file
 - 🔒 **Fully private** — everything runs in your browser; your diffs never leave the tab
 
-## Screenshots
-
-| Web app | Web app with suggestions |
-| --- | --- |
-| ![web](docs/assets/screenshots/01-web.png) | ![suggestions](docs/assets/screenshots/02-web-suggestions.png) |
-
-| CLI |
-| --- |
-| ![cli](docs/assets/screenshots/03-cli.png) |
-
-## CLI
+## ⌨️ CLI
 
 The CLI ships in `cli/commit-helper.mjs` — run it directly, no build step:
 
@@ -53,42 +80,79 @@ To install it globally:
 npm link   # adds the `commit-helper` command
 ```
 
-## Quickstart
+## 🖼️ Screenshots
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-```
+| Web app | Web app with suggestions |
+| --- | --- |
+| ![web](docs/assets/screenshots/01-web.png) | ![suggestions](docs/assets/screenshots/02-web-suggestions.png) |
 
-## Workflow
+| CLI |
+| --- |
+| ![cli](docs/assets/screenshots/03-cli.png) |
 
-```bash
-git add -p                          # stage what you want
-git diff --staged | pbcopy          # macOS (xclip / clip on Linux/Windows)
-# paste into the app → copy the best suggestion → git commit -m "..."
-```
-
-## How the suggestions work
+## 🔁 How the suggestions work
 
 1. The diff is parsed into structured file changes (path, status, +/- counts).
 2. The changed paths are classified: tests, docs, config, source; areas are grouped by top-level directory.
 3. A commit type is guessed (`test` for test-only diffs, `docs` for markdown-only, `chore` for config-only, otherwise `feat`), a scope from the affected areas, and a subject from the file changes.
 4. Ranked alternatives are offered when the guess is ambiguous, plus a terse one-liner for small changes.
 
-The suggestion engine is **deterministic** — the same diff always produces the same messages, which keeps it fully testable.
+The suggestion engine is **deterministic** — the same diff always produces the
+same messages, which keeps it fully testable.
 
-## Tests
+## 🧪 Tests
 
 ```bash
 npm test    # 36 unit tests (vitest) — diff parsing, generator, CLI
 ```
 
-Covers diff parsing (new/deleted/renamed files, binary files, non-diff input), path classification, type/scope guessing, subject building, body generation, and determinism.
+Covers diff parsing (new/deleted/renamed files, binary files, non-diff input),
+path classification, type/scope guessing, subject building, body generation,
+and determinism.
 
-## Built with [Euron Code](https://euron.one/code-agent)
+## 🏗️ Architecture
 
-[![Euron Code](https://img.shields.io/badge/Euron%20Code-code%20agent-7c3aed?style=for-the-badge)](https://euron.one/code-agent)
+Both the web app and the CLI run the same deterministic suggestion engine: a
+unified diff is parsed into a per-file summary (`src/lib/diff.ts`), then
+classified and turned into ranked conventional-commit suggestions
+(`src/lib/generate.ts`) — type guessing from paths, a scope from changed
+directories, a ≤72-char subject, and an optional body. The CLI
+(`cli/commit-helper.mjs`) mirrors the engine inline so it works with zero build
+step. Everything is offline and reproducible: same diff in, same suggestions out.
 
-## License
+Full architecture document → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-[MIT](LICENSE)
+<h3 align="center">Built with Euron Code</h3>
+
+<p align="center">This repository was built with <b><a href="https://euron.one/code-agent">Euron Code</a></b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
+
+<p align="center">
+  <a href="https://euron.one"><img src="https://img.shields.io/badge/Euron-learn_with_industry_experts-6d28d9?style=flat" alt="Euron"></a>
+  <a href="https://www.instagram.com/euron_official"><img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"></a>
+  <a href="https://www.linkedin.com/company/euronone/posts/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://x.com/euron712"><img src="https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://www.youtube.com/@Euron-official"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"></a>
+</p>
+
+---
+
+## 📚 Table of contents
+
+- [Quickstart](#-quickstart)
+- [What it does](#-what-it-does)
+- [CLI](#-cli)
+- [Screenshots](#️-screenshots)
+- [How the suggestions work](#-how-the-suggestions-work)
+- [Tests](#-tests)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Contributing](#-contributing)
+- [License](#-license)
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. Please run `npm test` before opening a
+PR — the suite must stay green (it runs fully offline, no network needed).
+
+## 📄 License
+
+[MIT](LICENSE) © ENGAGESPHERE TECHNOLOGY PRIVATE LIMITED
