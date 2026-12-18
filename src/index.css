@@ -3,6 +3,8 @@
 @theme {
   --color-brand-50: #eef2ff;
   --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
   --color-brand-400: #818cf8;
   --color-brand-500: #6366f1;
   --color-brand-600: #4f46e5;
@@ -10,11 +12,47 @@
   --color-surface: #0b0e14;
   --color-panel: #131722;
   --color-panel-2: #1a1f2e;
+  --color-panel-3: #202638;
   --color-line: #262c3d;
+  --color-line-light: #1e2535;
   --color-ink: #e6e9f2;
   --color-ink-dim: #9aa3b8;
+  --color-ink-dimmer: #6b7489;
+  --color-glass: rgba(19, 23, 34, 0.7);
   --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
 html { color-scheme: dark; }
 body { @apply bg-surface text-ink antialiased; }
+
+/* Smooth scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-dim); }
+
+/* Subtle glass utility */
+.glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Card base */
+.card {
+  @apply rounded-xl border border-line bg-panel;
+  transition: all 0.2s ease-in-out;
+}
+
+.card:hover {
+  @apply border-line-light;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Input focus ring */
+.focus-ring {
+  @apply transition-all duration-200;
+}
+.focus-ring:focus {
+  @apply outline-none ring-2 ring-brand-500/30 border-brand-500/50;
+}

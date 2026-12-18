@@ -70,21 +70,23 @@ function App() {
   const empty = summary !== null && summary.files.length === 0;
 
   return (
-    <div className="min-h-screen">
-      <header className="border-b border-line bg-panel">
+    <div className="min-h-screen bg-surface">
+      {/* Header with glass effect */}
+      <header className="glass sticky top-0 z-50 border-b border-line">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 font-mono text-lg font-bold">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 font-mono text-lg font-bold text-white shadow-lg shadow-brand-500/20">
               ⌘
             </div>
             <div>
-              <h1 className="text-lg font-semibold">Commit Message Helper</h1>
+              <h1 className="text-lg font-semibold tracking-tight">Commit Message Helper</h1>
               <p className="text-xs text-ink-dim">
                 Suggests a clear git commit message from the changes you've staged
               </p>
             </div>
           </div>
-          <span className="rounded-full border border-line px-3 py-1 text-xs text-ink-dim">
+          <span className="rounded-full border border-line bg-panel-2 px-3 py-1 text-xs text-ink-dim">
+            <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
             runs fully in your browser
           </span>
         </div>
@@ -101,14 +103,14 @@ function App() {
 
         <aside className="space-y-6">
           {empty && (
-            <div className="rounded-xl border border-line bg-panel p-5 text-sm text-ink-dim">
-              No diff headers found. Paste the output of{" "}
-              <code className="rounded bg-panel-2 px-1.5 py-0.5 font-mono text-xs">git diff --staged</code>{" "}
-              (or{" "}
-              <code className="rounded bg-panel-2 px-1.5 py-0.5 font-mono text-xs">git diff</code>),
-              starting with a{" "}
-              <code className="rounded bg-panel-2 px-1.5 py-0.5 font-mono text-xs">diff --git</code>{" "}
-              line.
+            <div className="card border-amber-500/40 bg-amber-500/5 p-5 text-sm text-amber-300">
+              <p className="mb-1 font-medium text-amber-200">No diff headers found</p>
+              <p className="text-amber-300/80 text-xs leading-relaxed">
+                Paste the output of <code className="rounded bg-panel-3 px-1.5 py-0.5 font-mono text-[11px]">git diff --staged</code>{" "}
+                (or <code className="rounded bg-panel-3 px-1.5 py-0.5 font-mono text-[11px]">git diff</code>),
+                starting with a <code className="rounded bg-panel-3 px-1.5 py-0.5 font-mono text-[11px]">diff --git</code>{" "}
+                line.
+              </p>
             </div>
           )}
 
@@ -120,23 +122,39 @@ function App() {
           )}
 
           {!summary && (
-            <div className="rounded-xl border border-dashed border-line bg-panel/50 p-6 text-center text-sm text-ink-dim">
+            <div className="rounded-xl border border-dashed border-line bg-panel/50 p-8 text-center">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-panel-3">
+                <svg className="h-6 w-6 text-ink-dim" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-3-3v6m-7 4h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
               <p className="mb-1 font-medium text-ink">How to get your staged diff</p>
-              <pre className="mt-3 rounded-lg bg-panel-2 p-3 text-left font-mono text-xs text-ink-dim">
+              <pre className="mt-3 rounded-lg bg-panel-2 p-3 text-left font-mono text-xs text-ink-dim border border-line">
 {`git add -p        # stage what you want
 git diff --staged | pbcopy
 # then paste it on the left`}
               </pre>
-              <p className="mt-3 text-xs">
-                Or try the <button onClick={() => setDiff(SAMPLE_DIFF)} className="text-brand-400 underline">sample diff</button>.
+              <p className="mt-4 text-xs text-ink-dim">
+                Or try the{" "}
+                <button
+                  onClick={() => setDiff(SAMPLE_DIFF)}
+                  className="text-brand-400 hover:text-brand-300 underline underline-offset-2 transition-colors duration-200"
+                >
+                  sample diff
+                </button>
+                .
               </p>
             </div>
           )}
         </aside>
       </main>
 
-      <footer className="border-t border-line py-6 text-center text-xs text-ink-dim">
-        Built with <a href="https://euron.one/code-agent" className="text-brand-400 hover:underline">Euron Code</a> · your diffs never leave this tab
+      <footer className="border-t border-line py-6 text-center text-xs text-ink-dimmer">
+        Built with{" "}
+        <a href="https://euron.one/code-agent" className="text-brand-400 hover:text-brand-300 transition-colors duration-200">
+          Euron Code
+        </a>{" "}
+        · your diffs never leave this tab
       </footer>
     </div>
   );
