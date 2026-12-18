@@ -82,13 +82,15 @@ npm link   # adds the `commit-helper` command
 
 ## 🖼️ Screenshots
 
-| Web app | Web app with suggestions |
-| --- | --- |
-| ![web](docs/assets/screenshots/01-web.png) | ![suggestions](docs/assets/screenshots/02-web-suggestions.png) |
-
-| CLI |
-| --- |
-| ![cli](docs/assets/screenshots/03-cli.png) |
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/screenshots/01-web.png" alt="Web app empty state"><br><sub><b>Web app.</b> Paste a staged diff or load the sample — the empty state before analysis.</sub></td>
+    <td width="50%"><img src="docs/assets/screenshots/02-web-suggestions.png" alt="Web app with suggestions"><br><sub><b>Suggestions.</b> Ranked Conventional Commits messages with a per-file change summary and one-click copy.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screenshots/03-cli.png" alt="CLI in the terminal"><br><sub><b>CLI.</b> <code>commit-helper</code> reads <code>git diff --staged</code> and prints the best suggestion right in your terminal.</sub></td>
+  </tr>
+</table>
 
 ## 🔁 How the suggestions work
 
