@@ -124,6 +124,13 @@ step. Everything is offline and reproducible: same diff in, same suggestions out
 
 Full architecture document → [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
+### Design decisions
+
+- **Deterministic engine** — same diff in, same suggestions out. No randomness, no ML model; the engine is pure logic over the parsed diff. Makes testing trivial and output reproducible.
+- **Shared engine, two interfaces** — the web app (React) and CLI (`cli/commit-helper.mjs`) run the same suggestion logic. The CLI mirrors the engine inline (no build step) so it works with `node cli/commit-helper.mjs` alone.
+- **100% offline** — everything runs in your browser or terminal; diffs never leave your machine. No API calls, no telemetry, no network.
+- **Conventional Commits by default** — suggestions are ranked by confidence, with type (`feat`/`fix`/`docs`/`test`/`chore`) and scope (top-level directory) guessed from the changed paths.
+
 <h3 align="center">Built with Euron Code</h3>
 
 <p align="center">This repository was built with <b><a href="https://euron.one/code-agent">Euron Code</a></b>, the terminal coding agent for Euron students — from the people who build these platforms. If you like how this repository is built, come and see what we build with it.</p>
